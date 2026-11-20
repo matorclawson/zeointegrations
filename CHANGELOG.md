@@ -34,6 +34,8 @@ applications that provide their own credentials, permissions, and execution poli
 
 ### Added
 
+- Added the Loops client and a bounded mailing-list projection to the aggregate,
+  with installed-wheel checks so source and packaged behavior can be compared.
 - Added editorial drafts, exact-content approvals, persistent workflow state,
   independent publication results, and immutable media staging. Applications can
   prepare and track publication without treating editorial approval as permission
@@ -127,8 +129,6 @@ applications that provide their own credentials, permissions, and execution poli
   with explicit host boundaries and offline protocol tests.
 - Added a shared HTTP transport boundary with explicit admission, bounded request
   handling, sanitized failures, and uncertain-outcome reporting for writes.
-- Added the Loops client and a bounded mailing-list projection to the aggregate,
-  with installed-wheel checks so source and packaged behavior can be compared.
 
 ### Changed
 
