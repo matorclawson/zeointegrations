@@ -123,7 +123,7 @@ applications that provide their own credentials, permissions, and execution poli
   into the collection, preserving the shared Google family and existing behavior.
 - Added bounded Mastodon instance discovery, media upload, and status publication
   with explicit transport and typed results.
-- Added hosted Telegram read, acknowledgement, callback-answer, and send clients
+- Added hosted Telegram read, acknowledgment, callback-answer, and send clients
   with explicit host boundaries and offline protocol tests.
 - Added a shared HTTP transport boundary with explicit admission, bounded request
   handling, sanitized failures, and uncertain-outcome reporting for writes.
