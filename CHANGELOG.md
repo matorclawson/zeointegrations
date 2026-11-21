@@ -7,12 +7,12 @@ that every change is included in the latest published package.
 
 ## Status
 
-As of **November 20, 2026**, this is an **active** Python library of service
+As of **November 21, 2026**, this is an **active** Python library of service
 integrations and publishing helpers. It supplies clients and typed results for
 applications that provide their own credentials, permissions, and execution policy.
 
-- Last meaningful repository change: **November 20, 2026**, when automatic
-  publication on every main-branch update was removed.
+- Last meaningful repository change: **November 21, 2026**, when the
+  development Makefile gained documented diagnostics and verification targets.
 - Latest published package: **zeo-integrations 0.1.0.post34**, published
   November 17, 2026. No Git tags or GitHub releases exist yet. Repository changes
   after that publication require a separately qualified package or source install.
@@ -28,7 +28,8 @@ applications that provide their own credentials, permissions, and execution poli
 - Check it yourself: run `make setup`, then `make verify`, with the prerequisites
   described in [CONTRIBUTING.md](CONTRIBUTING.md). Verification includes lint,
   formatting, source and installed-package tests, provider tests, Python 3.12
-  compatibility checks, and package builds. It does not contact live providers.
+  compatibility checks, package builds, and static checks for the Makefile's
+  maintenance helper. It does not contact live providers.
 
 ## 2026-11
 
@@ -67,6 +68,9 @@ applications that provide their own credentials, permissions, and execution poli
 
 ### Changed
 
+- Expanded the development Makefile with a read-only prerequisite check,
+  focused offline verification targets, and strict type checking for the
+  maintenance helper. See [Development entry points](docs/development.md).
 - Documented the aggregate package, optional SDK extras, source installation,
   remaining migration work, and the distinction between source availability,
   package publication, and live-provider acceptance.
