@@ -89,8 +89,10 @@ parent hook's repository context cannot leak into another checkout. Run root
 wall-clock deadline below 180 seconds. Missing tools/cache, a timeout or a failed
 check stops the backup push; never substitute a full suite or bypass a hook.
 Prepare the approved tools and frozen cache separately before the quick check.
-This repository currently has no installed pre-push hook: these are required
-maintainer checks, not a claim that an automatic WIP mechanism is installed.
+`make hooks` installs the tracked lightweight main-push guard without replacing
+an existing hook or changing Git configuration. `make doctor` reports its
+installation status. The guard runs no tests or builds: the required maintainer
+checks above still apply, and no automatic WIP qualification is claimed.
 
 Every other push requires full own-repository `make setup` and `make verify` on
 the exact candidate head in the maintainer's own lane (ENG-UK by default).
@@ -113,12 +115,14 @@ PR smoke job, not the full gate. Required
 checks align with the smoke/review gate and later `zeo-ci/gate`; no removed full-CI
 job may remain required. See docs/ci-toolchain.md for exact inputs and limits.
 The per-provider HubSpot PyPI workflow/click list is superseded and must not
-be dispatched. The separate automatic publication PR will configure one
-`zeo-integrations` publisher, automatic versioning and main-only CI publication
-without a human release reviewer. GitHub settings are scripted; the one PyPI
-owner registration is a single bootstrap. That workflow PR uses the normal
-merger once its Workflows permission is granted; no hand-merge workaround.
-Source moves and repository installs do not wait for PyPI. All builds/tests/gates
+be dispatched. Public Actions perform checks only; the retained artifact-check workflow has
+no PyPI publisher job. Publication uses separately reviewed Linux-built candidate
+artifacts and no-rebuild promotion through the normal signature and merger path.
+Do not cut a release, alter publisher trust or change account/environment settings
+as part of source qualification. Workflow changes use the normal reviewed merger
+with its required Workflows permission; no hand-merge workaround. See
+[the publication boundary](docs/pypi-bootstrap.md). Source moves and repository
+installs do not wait for PyPI. All builds/tests/gates
 remain on ENG-UK with existing tooling and the20GB seat cap; missing tools go to
 the gate infrastructure owner, never a Mat fallback. This foundation performs no settings
 write, runner registration, pending-publisher creation or upload.

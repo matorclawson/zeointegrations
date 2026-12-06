@@ -21,6 +21,14 @@ the collection registers no duplicate plugins. The historical `packages/`
 and `releases/` trees preserve earlier APIs and release evidence, not additional
 future distribution targets.
 
+## Development
+
+Start with `make help` for the first-time guide and `make help-all` for every
+entry point. `make doctor` checks prerequisites without changing anything;
+`make hooks` installs the lightweight main-push guard. See
+[development instructions](docs/development.md) for setup, the complete
+`make verify` gate, tool pins and build-host requirements.
+
 ## Current families
 
 These statuses describe implemented source coverage, not deployed credentials,
@@ -47,6 +55,10 @@ provider's entire API.
 | [supabase](src/zeo_integrations/supabase) | Partial | Database, auth, storage, functions and realtime interfaces; optional Supabase SDK. |
 | [telegram](src/zeo_integrations/telegram) | Partial | Existing credentialless hosted read/ack/send API plus [direct async Bot API transport](docs/telegram-direct.md) for polling, text sends and callback answers with an injected token. |
 | [twilio](src/zeo_integrations/twilio) | Partial | Injected WhatsApp send/status transport and webhook signature/parsing primitives; no phone enrollment or application controller. |
+
+The [provider coverage inventory](docs/inventory/provider-coverage.md) lists
+planned services, auth inputs, dependency observations, current counterparts
+and the implementation order. Planned coverage is not implemented coverage.
 
 Credentials and execution policy belong to the host. Selecting a Python API
 or installing an extra does not grant provider permission or consent. Some
