@@ -20,6 +20,7 @@ from zeo_core.core.paths.service import PathService
 from zeo_core.integrations.core.base import BaseIntegrationService
 from zeo_core.integrations.core.results import IntegrationResult
 
+from zeo_integrations._scratch import scratch_dir
 from zeo_integrations.ffmpeg.config import FFmpegConfig, FFmpegConfigProvider
 from zeo_integrations.ffmpeg.models import RenderMetrics
 
@@ -107,11 +108,7 @@ class FFmpegIntegration(BaseIntegrationService):
         try:
             self.fs_service = fs_service or FileSystemService()
         except (FileNotFoundError, OSError):
-            import tempfile
-
-            self.fs_service = fs_service or FileSystemService(
-                base_dir=tempfile.gettempdir()
-            )
+            self.fs_service = fs_service or FileSystemService(base_dir=scratch_dir())
 
         self._init_output_dir = output_dir
         self._config_path = config_path

@@ -24,6 +24,7 @@ from zeo_core.integrations.core.base import BaseIntegrationService
 from zeo_core.integrations.core.protocols import ConfigProviderProtocol
 from zeo_core.integrations.core.results import IntegrationResult
 
+from zeo_integrations._scratch import scratch_dir
 from zeo_integrations.jupytext.config import JupytextConfig, JupytextConfigProvider
 from zeo_integrations.jupytext.converter import NotebookConverter
 from zeo_integrations.jupytext.operations.utils import verify_jupytext
@@ -84,16 +85,12 @@ class JupytextIntegration(BaseIntegrationService):
 
         self.paths_service = paths_service or PathService()
 
-        # Use /tmp as fallback base_dir to avoid issues when cwd is deleted
+        # Use the scratch directory as fallback base_dir to avoid issues when cwd is deleted
         # (common in tests) -- same precedent as PandocIntegration.__init__.
         try:
             self.fs_service = fs_service or FileSystemService()
         except (FileNotFoundError, OSError):
-            import tempfile
-
-            self.fs_service = fs_service or FileSystemService(
-                base_dir=tempfile.gettempdir()
-            )
+            self.fs_service = fs_service or FileSystemService(base_dir=scratch_dir())
 
         self._init_output_dir = output_dir
         self._config_path = config_path
