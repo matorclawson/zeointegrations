@@ -85,7 +85,7 @@ class JupytextIntegration(BaseIntegrationService):
 
         self.paths_service = paths_service or PathService()
 
-        # Use the scratch directory as fallback base_dir to avoid issues when cwd is deleted
+        # Fall back to the scratch directory as base_dir when cwd is deleted
         # (common in tests) -- same precedent as PandocIntegration.__init__.
         try:
             self.fs_service = fs_service or FileSystemService()
