@@ -41,6 +41,14 @@ class MakeEnvironmentTests(unittest.TestCase):
         )
         self.assertEqual(values, ["/managed/jobs/one/tmp", "/managed/jobs/one/uv"])
 
+    def test_trailing_slash_on_the_root_is_ignored(self):
+        values = make_values(ZEO_ROOT="/managed/", TMPDIR="/managed/jobs/one")
+        self.assertEqual(values, ["/managed/jobs/one", "/managed/cache/uv"])
+
+    def test_relative_root_is_refused(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            make_values(ZEO_ROOT="relative")
+
     def test_unmanaged_host_is_unchanged(self):
         values = make_values(TMPDIR="/elsewhere")
         self.assertEqual(values, ["/elsewhere", ""])

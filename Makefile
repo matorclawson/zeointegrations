@@ -7,11 +7,15 @@ export UV MYPY
 
 # A managed host sets ZEO_ROOT. Scratch and the uv cache then stay under it.
 ifneq ($(strip $(ZEO_ROOT)),)
-ifeq ($(filter $(ZEO_ROOT)/%,$(TMPDIR)),)
-export TMPDIR := $(ZEO_ROOT)/tmp
+ifeq ($(filter /%,$(ZEO_ROOT)),)
+$(error ZEO_ROOT must be an absolute path)
 endif
-ifeq ($(filter $(ZEO_ROOT)/%,$(UV_CACHE_DIR)),)
-export UV_CACHE_DIR := $(ZEO_ROOT)/cache/uv
+zeo_root := $(patsubst %/,%,$(ZEO_ROOT))
+ifeq ($(filter $(zeo_root)/%,$(TMPDIR)),)
+export TMPDIR := $(zeo_root)/tmp
+endif
+ifeq ($(filter $(zeo_root)/%,$(UV_CACHE_DIR)),)
+export UV_CACHE_DIR := $(zeo_root)/cache/uv
 endif
 endif
 
