@@ -150,6 +150,19 @@ def artifact_hashes(directory: Path, version: str) -> dict[str, str]:
     }
 
 
+def scratch_parent() -> str | None:
+    """Keep release scratch under ZEO_ROOT when a managed host sets it."""
+    root = os.environ.get("ZEO_ROOT")
+    if not root:
+        return None
+    if not os.path.isabs(root):
+        raise ValueError("ZEO_ROOT must be an absolute path")
+    current = os.environ.get("TMPDIR", "")
+    if current.startswith(os.path.join(root, "")):
+        return current
+    return os.path.join(root, "tmp")
+
+
 def build(destination: Path) -> None:
     if git("status", "--porcelain"):
         raise ValueError("Release build requires a clean exact source checkout")
@@ -163,7 +176,7 @@ def build(destination: Path) -> None:
         "SOURCE_DATE_EPOCH": epoch,
         "UV_PYTHON_DOWNLOADS": "never",
     }
-    with tempfile.TemporaryDirectory(prefix="zir.") as work:
+    with tempfile.TemporaryDirectory(prefix="zir.", dir=scratch_parent()) as work:
         outputs = []
         for number in (1, 2):
             source = Path(work) / str(number)

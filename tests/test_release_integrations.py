@@ -9,6 +9,7 @@ import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
+from unittest import mock
 
 from tools.release_integrations import (
     artifact_hashes,
@@ -16,6 +17,7 @@ from tools.release_integrations import (
     metadata,
     published_matches,
     release_version,
+    scratch_parent,
     stamp_archive_version,
 )
 
@@ -202,6 +204,21 @@ class ReleaseTests(unittest.TestCase):
             (root / "unexpected.whl").write_bytes(b"other")
             with self.assertRaises(ValueError):
                 artifact_hashes(root, "0.1.0")
+
+
+class ReleaseScratchTests(unittest.TestCase):
+    def test_scratch_follows_the_managed_root(self):
+        cases = (
+            ({}, None),
+            ({"ZEO_ROOT": "/managed", "TMPDIR": "/elsewhere"}, "/managed/tmp"),
+            ({"ZEO_ROOT": "/managed", "TMPDIR": "/managed/jobs/a"}, "/managed/jobs/a"),
+        )
+        for variables, expected in cases:
+            with mock.patch.dict(os.environ, variables, clear=True):
+                self.assertEqual(scratch_parent(), expected)
+        with mock.patch.dict(os.environ, {"ZEO_ROOT": "relative"}, clear=True):
+            with self.assertRaises(ValueError):
+                scratch_parent()
 
 
 if __name__ == "__main__":
