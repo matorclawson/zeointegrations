@@ -5,6 +5,16 @@ UV ?= uv
 MYPY ?= mypy
 export UV MYPY
 
+# A managed host sets ZEO_ROOT. Scratch and the uv cache then stay under it.
+ifneq ($(strip $(ZEO_ROOT)),)
+ifeq ($(filter $(ZEO_ROOT)/%,$(TMPDIR)),)
+export TMPDIR := $(ZEO_ROOT)/tmp
+endif
+ifeq ($(filter $(ZEO_ROOT)/%,$(UV_CACHE_DIR)),)
+export UV_CACHE_DIR := $(ZEO_ROOT)/cache/uv
+endif
+endif
+
 .PHONY: help help-all doctor hooks setup verify lint format-check format types test test-installed test-providers test-floor test-packages build check-tree run release clean
 
 help: ## Show the first-time guide and five starting commands

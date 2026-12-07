@@ -28,6 +28,11 @@ The full gate also needs an existing Python 3.12 interpreter selected by
 checkout. Diagnostics mention environment variable names only, never values.
 No mounted volume, live service, provider credential or secret is needed.
 
+On a managed host that sets `ZEO_ROOT`, Make targets use `$ZEO_ROOT/tmp` for
+scratch and `$ZEO_ROOT/cache/uv` for the uv cache, unless `TMPDIR` or
+`UV_CACHE_DIR` already point under that root. The ffmpeg and jupytext fallback
+filesystem services use the same scratch folder. Without `ZEO_ROOT` nothing changes.
+
 Network access is not needed for a cached frozen gate. Setup may need the public
 package index if the approved cache is incomplete. For an optional bounded,
 credentialless index reachability check use `DOCTOR_NETWORK=1 make doctor`.
