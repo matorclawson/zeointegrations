@@ -60,6 +60,15 @@ def matching_hook(path: Path | None) -> bool:
     )
 
 
+def scratch_usable(temporary: Path, checkout: Path, managed_root: str) -> bool:
+    """Writable, outside the checkout and, on a managed host, under its root."""
+    if not temporary.is_dir() or not os.access(temporary, os.W_OK):
+        return False
+    if temporary.is_relative_to(checkout):
+        return False
+    return not managed_root or temporary.is_relative_to(Path(managed_root).resolve())
+
+
 def doctor() -> int:
     failed = False
 
@@ -148,11 +157,9 @@ def doctor() -> int:
     print("PASS volumes/services: no mount or live provider service required")
     temporary = Path(os.environ.get("TMPDIR", "/tmp")).resolve()
     report(
-        temporary.is_dir()
-        and os.access(temporary, os.W_OK)
-        and not temporary.is_relative_to(ROOT),
+        scratch_usable(temporary, ROOT, os.environ.get("ZEO_ROOT", "")),
         "TMPDIR (name only)",
-        "select a writable existing temporary directory outside the checkout",
+        "select a writable directory outside the checkout, under ZEO_ROOT if set",
     )
     if os.environ.get("DOCTOR_NETWORK") == "1":
         try:
